@@ -66,7 +66,7 @@ Feature Engineeringでは、Leaderboardを基準として特徴量を選択す�
 
 Python / pandas / scikit-learn / XGBoost / LightGBM / Optuna
 
-👉 [Kaggle Notebook（EDA）を見る](ここにEDA NotebookのURL)
+👉 [Kaggle Notebook（EDA）を見る](https://www.kaggle.com/code/marikof/eda-predicting-student-health-risk)
 
 👉 [Kaggle Notebook（モデル構築・提出）を見る](ここにモデル構築NotebookのURL)
 
