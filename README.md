@@ -2,7 +2,8 @@
 
 Pythonを中心としたデータ分析・機械学習の学習成果をまとめています。
 
-公開データの探索的データ分析（EDA）から、Kaggleのコンペティションにおける機械学習モデルの構築・評価・アンサンブルまで、実際にデータを扱いながら取り組んできました。
+公開データの探索的データ分析（EDA）から、Kaggleのコンペティションにおける機械学習モデルの構築・評価・アンサンブルまで、  
+実際にデータを扱いながら取り組んできました。
 
 ## 使用技術
 
@@ -21,7 +22,8 @@ Pythonを中心としたデータ分析・機械学習の学習成果をまと�
 
 ### 1. 健康・生活習慣と睡眠に関するデータ分析
 
-公開データセットを用いて、睡眠時間・不眠症・睡眠時無呼吸症候群と、年齢・BMI・身体活動量・ストレスレベル・血圧などの関係を探索的に分析しました。
+公開データセットを用いて、睡眠時間・不眠症・睡眠時無呼吸症候群と、  
+年齢・BMI・身体活動量・ストレスレベル・血圧などの関係を探索的に分析しました。
 
 **主な分析**
 
@@ -44,7 +46,8 @@ Python / pandas / scikit-learn / seaborn / pingouin
 
 ### 2. Predicting Student Health Risk
 
-Kaggle Playground Seriesの「Predicting Student Health Risk」に参加し、学生の健康状態（`health_condition`）を予測するモデルを構築しました。
+Kaggle Playground Seriesの「Predicting Student Health Risk」に参加し、  
+学生の健康状態（`health_condition`）を予測するモデルを構築しました。
 
 **主な取り組み**
 
@@ -58,7 +61,8 @@ Kaggle Playground Seriesの「Predicting Student Health Risk」に参加し、�
 * XGBoostとLightGBMのblend / Stacking
 * CVスコアとLeaderboardの比較
 
-Feature Engineeringでは、Leaderboardを基準として特徴量を選択する方法に加え、Cross Validationを基準として特徴量を選択する方法も試しました。
+Feature Engineeringでは、Leaderboardを基準として特徴量を選択する方法に加え、  
+Cross Validationを基準として特徴量を選択する方法も試しました。  
 
 最終的には、異なる特徴量セットを使用したXGBoostとLightGBMの予測をStackingし、単一モデルや単純なblendとの性能を比較しました。
 
@@ -71,10 +75,3 @@ Python / pandas / scikit-learn / XGBoost / LightGBM / Optuna
 👉 [Kaggle Notebook（モデル構築・提出）を見る](https://www.kaggle.com/code/marikof/portfolio-17-predicting-student-health-risk)
 
 
----
-
-## About
-
-データを用いて課題を整理し、探索・仮説検証・モデル構築・評価まで一連の流れで取り組むことを目標に学習しています。
-
-今後も、統計・機械学習の知識を深めながら、実務で活用できるデータ分析スキルの向上に取り組んでいきます。
