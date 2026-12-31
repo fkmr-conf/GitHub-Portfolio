@@ -90,3 +90,51 @@ Python / pandas / NumPy / matplotlib / seaborn / scikit-learn / XGBoost / LightG
 👉 [Notebook①：探索的データ分析（EDA）を見る](https://www.kaggle.com/code/marikof/portfolio-eda-predicting-smartphone-addiction)
 
 👉 [Notebook②：モデル構築・評価を見る](https://www.kaggle.com/code/marikof/portfolio-cmp-predicting-smartphone-addiction)
+
+
+---
+
+### 3. 従業員の離職予測（Predicting Employee Attrition）
+
+[Kaggle Playground Series - Season 6, Episode 12（2026年12月）](https://www.kaggle.com/competitions/playground-series-s6e12)
+
+従業員の属性・勤務状況・人事評価などのデータを用いて、離職の有無を予測する二値分類モデルを構築しました。
+
+評価指標：ROC-AUC
+
+**主な取り組み**
+
+* XGBoost・LightGBM・CatBoost・TabM・GLMによるモデル構築
+* Cross-fittingによるGLM-offsetを用いたモデルの学習
+* モデル間の予測差を特徴量としたResidual Stacking
+* Dynamic Weightingによる動的な重み付けの検証
+* Pairwise Rankingおよび非線形メタモデルによるStackingの比較
+* OOF予測の相関分析によるアンサンブルの改善余地の評価
+
+**モデル構成（最高CVを達成したResidual Stacking）**
+
+```mermaid
+flowchart TD
+    A[学習データ] --> B[GLM]
+    A --> C["通常学習<br/>XGBoost / LightGBM / CatBoost / TabM"]
+    A --> D["GLM-offset学習<br/>XGBoost / LightGBM / CatBoost / TabM"]
+    B -->|初期logit| D
+
+    B --> E["GLMのOOF予測"]
+    C --> F["通常版のOOF予測"]
+    D --> G["Offset版のOOF予測"]
+
+    E --> H["メタ特徴量の構築<br/>GLMを基準とした予測差<br/>通常版とOffset版の予測差"]
+    F --> H
+    G --> H
+
+    H --> I["Residual Stacking<br/>正則化ロジスティック回帰"]
+    I --> J["最終予測"]
+
+    classDef glm fill:#dbeafe,stroke:#3b82f6,color:#1e3a8a
+    classDef boost fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef meta fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    class B,E glm
+    class C,D,F,G boost
+    class H,I,J meta
+```
